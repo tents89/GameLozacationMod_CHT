@@ -1,0 +1,13 @@
+D:\Games\scrapscrap.ZeiRexaGames.com\ScrapScrap-CHT\src\TraditionalChinese\obj\Release\net6.0\TraditionalChinese.csproj.AssemblyReference.cache
+D:\Games\scrapscrap.ZeiRexaGames.com\ScrapScrap-CHT\src\TraditionalChinese\obj\Release\net6.0\TraditionalChinese.GeneratedMSBuildEditorConfig.editorconfig
+D:\Games\scrapscrap.ZeiRexaGames.com\ScrapScrap-CHT\src\TraditionalChinese\obj\Release\net6.0\TraditionalChinese.AssemblyInfoInputs.cache
+D:\Games\scrapscrap.ZeiRexaGames.com\ScrapScrap-CHT\src\TraditionalChinese\obj\Release\net6.0\TraditionalChinese.AssemblyInfo.cs
+D:\Games\scrapscrap.ZeiRexaGames.com\ScrapScrap-CHT\src\TraditionalChinese\obj\Release\net6.0\TraditionalChinese.csproj.CoreCompileInputs.cache
+D:\Games\scrapscrap.ZeiRexaGames.com\ScrapScrap-CHT\src\TraditionalChinese\bin\Release\net6.0\THIRD_PARTY_NOTICES.md
+D:\Games\scrapscrap.ZeiRexaGames.com\ScrapScrap-CHT\src\TraditionalChinese\bin\Release\net6.0\ScrapScrap.TraditionalChinese.deps.json
+D:\Games\scrapscrap.ZeiRexaGames.com\ScrapScrap-CHT\src\TraditionalChinese\bin\Release\net6.0\ScrapScrap.TraditionalChinese.dll
+D:\Games\scrapscrap.ZeiRexaGames.com\ScrapScrap-CHT\src\TraditionalChinese\bin\Release\net6.0\ScrapScrap.TraditionalChinese.pdb
+D:\Games\scrapscrap.ZeiRexaGames.com\ScrapScrap-CHT\src\TraditionalChinese\obj\Release\net6.0\ScrapScrap.TraditionalChinese.dll
+D:\Games\scrapscrap.ZeiRexaGames.com\ScrapScrap-CHT\src\TraditionalChinese\obj\Release\net6.0\refint\ScrapScrap.TraditionalChinese.dll
+D:\Games\scrapscrap.ZeiRexaGames.com\ScrapScrap-CHT\src\TraditionalChinese\obj\Release\net6.0\ScrapScrap.TraditionalChinese.pdb
+D:\Games\scrapscrap.ZeiRexaGames.com\ScrapScrap-CHT\src\TraditionalChinese\obj\Release\net6.0\ref\ScrapScrap.TraditionalChinese.dll
