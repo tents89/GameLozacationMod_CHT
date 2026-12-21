@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>GraveyardKeeper.TraditionalChinese</AssemblyName>
+    <Version>1.2.1</Version>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <GameRoot Condition="'$(GameRoot)' == ''">$(MSBuildThisFileDirectory)..\..</GameRoot>
+    <Managed>$(GameRoot)\Graveyard Keeper_Data\Managed</Managed>
+    <FrameworkPathOverride>$(Managed)</FrameworkPathOverride>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <NoStdLib>true</NoStdLib>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(Managed)\netstandard.dll" Private="false" />
+    <Reference Include="$(Managed)\mscorlib.dll;$(Managed)\System.dll;$(Managed)\System.Core.dll;$(Managed)\Newtonsoft.Json.dll;$(Managed)\UnityEngine.dll;$(Managed)\UnityEngine.CoreModule.dll;$(Managed)\UnityEngine.TextRenderingModule.dll;$(Managed)\Assembly-CSharp-firstpass.dll;$(GameRoot)\BepInEx\core\BepInEx.dll;$(GameRoot)\BepInEx\core\0Harmony.dll">
+      <Private>false</Private>
+    </Reference>
+    <EmbeddedResource Include="..\assets\Nightgazer12.bin" LogicalName="TraditionalChinese.Font.Nightgazer12.bin" />
+    <EmbeddedResource Include="..\LICENSE.Nightgazer.txt" LogicalName="TraditionalChinese.LICENSE.Nightgazer.txt" />
+    <EmbeddedResource Include="..\THIRD_PARTY_NOTICES.md" LogicalName="TraditionalChinese.THIRD_PARTY_NOTICES.md" />
+    <EmbeddedResource Include="..\glossary\lines.tsv" LogicalName="TraditionalChinese.OpenCC.lines.tsv" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Smoke)' == 'true'">
+    <Reference Include="$(Managed)\UnityEngine.ScreenCaptureModule.dll" Private="false" />
+    <Compile Include="..\tests\Smoke.cs" />
+  </ItemGroup>
+  <Import Project="..\EmbeddedOpenCc.props" />
+</Project>

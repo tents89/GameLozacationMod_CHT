@@ -1,0 +1,12 @@
+src/bin/
+src/obj/
+dist/
+*.bak
+*.zip
+winhttp.dll
+__pycache__/
+*.pyc
+/*bitmap.png
+/menu*.png
+/options*.png
+/compare.html
