@@ -54,4 +54,4 @@ BepInEx/plugins/TraditionalChinese/
 此模組使用 AI 輔助建置。
 - [BepInEx](https://github.com/BepInEx/BepInEx) — 依賴
 - [OpenCC](https://github.com/byvoid/opencc) — Apache-2.0
-- [字體](https://github.com/scott0107000/Nightgazer-Bitmap/tree/main) — GPL-3.0
+- [字體](https://github.com/scott0107000/Nightgazer-Bitmap) — GPL-3.0

@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace GraveyardKeeperCHT;
 
-[BepInPlugin("tw.gyk.traditionalchinese", "Graveyard Keeper Traditional Chinese", "1.2.1")]
+[BepInPlugin("tw.gyk.traditionalchinese", "Graveyard Keeper Traditional Chinese", "1.3.0")]
 [HarmonyPatch(typeof(GJL), nameof(GJL.LoadLanguageResource))]
 public sealed class Plugin : BaseUnityPlugin
 {

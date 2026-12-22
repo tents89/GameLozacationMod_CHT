@@ -15,8 +15,10 @@ On 2026-12-21 this project converted the supplied font into a subset of
 characters and shifts U+90B2 and U+9A81 by one pixel to fit the cell.
 On 2026-12-21 the project redrew the U+555F bitmap with the left-right
 structure of 啟. The original TTF remains unchanged.
-The source archive includes the original TTF, tools/build_bitmap.py,
-the generated assets/Nightgazer12.bin and LICENSE.Nightgazer.txt.
+The source archive includes tools/build_bitmap.py, the generated
+assets/Nightgazer12.bin and LICENSE.Nightgazer.txt. To rebuild the bitmap,
+obtain Nightgazer12.ttf separately as described in README.md.
+Font source: https://github.com/scott0107000/Nightgazer-Bitmap/blob/main/Nightgazer12.ttf
 The plugin embeds the bitmap data and full license text as
 TraditionalChinese.Font.Nightgazer12.bin and
 TraditionalChinese.LICENSE.Nightgazer.txt.
@@ -26,15 +28,18 @@ dc19c3e72c6eed9d6eb3f18daa055c2cf40e511da143337d16261f35fa8ea60e
 
 ## Open Chinese Convert (OpenCC)
 
-This plugin embeds unmodified dictionary data and profile examples from BYVoid/OpenCC,
+This plugin uses dictionary data from BYVoid/OpenCC,
 tag `ver.1.1.9`, commit `556ed22496d650bd0b13b6c163be9814637970ae`.
 Upstream: https://github.com/BYVoid/OpenCC
 
-Source files, upstream paths and checksums are in the project's `dictionaries/`.
-The DLL retains the full upstream license and manifest as embedded resources.
-The separate user-authored `glossary/post-overrides.tsv` is applied AFTER OpenCC;
-it does not modify the upstream dictionaries. This is an independent managed
-consumer of dictionary data, not the native OpenCC engine or an affiliated product.
+The dictionaries/ directory contains the derived ST.bin and TWVariants.bin,
+the OpenCC license and a manifest with upstream paths and SHA-256 checksums.
+On 2026-12-22 the project combined STPhrases.txt and STCharacters.txt into
+ST.bin and converted TWVariants.txt into TWVariants.bin. Conversion keeps
+the first candidate for each key and gives phrase entries precedence.
+The DLL embeds the two binary dictionaries, the license and the manifest.
+The separate assets/lines.bin and assets/post-overrides.bin contain
+project-specific corrections.
 
 This notice is embedded as TraditionalChinese.THIRD_PARTY_NOTICES.md.
 The OpenCC license and source manifest are embedded as

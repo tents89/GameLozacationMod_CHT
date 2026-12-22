@@ -1,10 +1,15 @@
-﻿<Project>
+<Project>
+  <PropertyGroup>
+    <TableRoot>$(MSBuildThisFileDirectory)</TableRoot>
+  </PropertyGroup>
   <ItemGroup>
-    <EmbeddedResource Include="$(MSBuildThisFileDirectory)dictionaries\*">
-      <LogicalName>TraditionalChinese.OpenCC.%(Filename)%(Extension)</LogicalName>
+    <TableBinary Include="$(TableRoot)dictionaries/ST.bin;$(TableRoot)dictionaries/TWVariants.bin" />
+    <TableBinary Include="$(TableRoot)assets/post-overrides.bin;$(TableRoot)assets/lines.bin" />
+    <EmbeddedResource Include="@(TableBinary)">
+      <LogicalName>TraditionalChinese.Tables.%(Filename)%(Extension)</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="$(MSBuildThisFileDirectory)glossary\post-overrides.tsv">
-      <LogicalName>TraditionalChinese.OpenCC.post-overrides.tsv</LogicalName>
+    <EmbeddedResource Include="$(TableRoot)dictionaries/LICENSE.OpenCC;$(TableRoot)dictionaries/manifest.json">
+      <LogicalName>TraditionalChinese.OpenCC.%(Filename)%(Extension)</LogicalName>
     </EmbeddedResource>
   </ItemGroup>
 </Project>
