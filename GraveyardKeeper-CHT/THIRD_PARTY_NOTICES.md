@@ -1,5 +1,22 @@
 # Third-party notices
 
+Each build embeds only the selected bitmap font and its license.
+Release uses Nightgazer. The WenQuanYi configuration uses Bitmap Song.
+
+## WenQuanYi Bitmap Song 12px (文泉驛點陣宋體)
+
+Copyright © 2004–2010 The WenQuanYi Project Board of Trustees and Qianqian Fang.
+The upstream credits also include Firefly and the WenQuanYi contributors.
+TTF conversion by AmusementClub, v1.0.0-RC1.
+Source: https://github.com/AmusementClub/WenQuanYi-Bitmap-Song-TTF
+TTF SHA-256: ce94c20796987a169ea08d24207c7a00ff457fe3b5dae5db21c7b51eab60eb3c
+
+On 2026-12-23 this project extracted the CJK and punctuation subset as
+12 × 12 monochrome bitmaps using tools/build_bitmap.py --wenquanyi.
+The WenQuanYi build embeds TraditionalChinese.Font.WenQuanYi12.bin and
+TraditionalChinese.LICENSE.WenQuanYi.txt. See LICENSE.WenQuanYi.txt
+for the GPL v2 license and the upstream font embedding exception.
+
 ## Nightgazer 12 (夜照飛 12)
 
 The source file Nightgazer12.ttf credits Firefly for the original bitmap
@@ -19,7 +36,7 @@ The source archive includes tools/build_bitmap.py, the generated
 assets/Nightgazer12.bin and LICENSE.Nightgazer.txt. To rebuild the bitmap,
 obtain Nightgazer12.ttf separately as described in README.md.
 Font source: https://github.com/scott0107000/Nightgazer-Bitmap/blob/main/Nightgazer12.ttf
-The plugin embeds the bitmap data and full license text as
+The Nightgazer build embeds the bitmap data and full license text as
 TraditionalChinese.Font.Nightgazer12.bin and
 TraditionalChinese.LICENSE.Nightgazer.txt.
 

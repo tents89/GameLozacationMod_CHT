@@ -11,7 +11,12 @@ internal sealed class BitmapGlyphs
 {
     internal const int Size = 12, Cell = Size + 2;
     const int RecordSize = 2 + Size * Size / 8;
-    const string Resource = "TraditionalChinese.Font.Nightgazer12.bin";
+#if WQY_BITMAP
+    internal const string Family = "WenQuanYi";
+#else
+    internal const string Family = "Nightgazer";
+#endif
+    const string Resource = "TraditionalChinese.Font." + Family + "12.bin";
     readonly byte[] records;
     readonly Dictionary<char, int> offsets;
 
@@ -21,10 +26,10 @@ internal sealed class BitmapGlyphs
             ?? throw new InvalidDataException("Missing resource " + Resource);
         using var input = new BinaryReader(stream);
         if (input.ReadUInt32() != 0x3231474e || input.ReadUInt16() != 1) // NG12, version 1
-            throw new InvalidDataException("Unknown Nightgazer bitmap format.");
+            throw new InvalidDataException($"Unknown {Family} bitmap format.");
         int count = input.ReadUInt16();
         if (count == 0 || stream.Length != 8 + count * RecordSize)
-            throw new InvalidDataException("Invalid Nightgazer bitmap length.");
+            throw new InvalidDataException($"Invalid {Family} bitmap length.");
         records = input.ReadBytes(count * RecordSize);
         offsets = new Dictionary<char, int>(count);
         for (int i = 0; i < records.Length; i += RecordSize)

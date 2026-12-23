@@ -1,10 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Security.Cryptography;
 using System.Text;
-using Newtonsoft.Json;
 
 namespace GraveyardKeeperCHT;
 
@@ -66,64 +63,21 @@ internal sealed class Rules
 
 internal static class Translation
 {
-    static string Digest(Dictionary<string, string> table)
-    {
-        using var bytes = new MemoryStream();
-        using var writer = new BinaryWriter(bytes);
-        writer.Write(typeof(Translation).Module.ModuleVersionId.ToString());
-        foreach (var item in table.OrderBy(p => p.Key, StringComparer.Ordinal))
-        {
-            writer.Write(item.Key);
-            writer.Write(item.Value);
-        }
-        writer.Flush();
-        bytes.Position = 0;
-        using var hash = SHA256.Create();
-        return Convert.ToBase64String(hash.ComputeHash(bytes));
-    }
+    static readonly Rules St = new("ST");
+    static readonly Rules Tw = new("TWVariants");
+    static readonly Rules Post = new("post-overrides");
+    static readonly Rules Lines = new("lines");
 
-    sealed class Cache
-    {
-        public string Source, Checksum;
-        public Dictionary<string, string> Text;
-    }
+    // External language keys are local to each mod, never GJL IDs.
+    internal static string ConvertText(string value) =>
+        string.IsNullOrEmpty(value) ? value : Post.Apply(Tw.Apply(St.Apply(value)));
 
-    internal static Dictionary<string, string> Load(Dictionary<string, string> original,
-        string path, string version, Action<string> log)
+    internal static Dictionary<string, string> Load(Dictionary<string, string> original)
     {
-        string source = version + "/" + Digest(original);
-        try
-        {
-            if (File.Exists(path))
-            {
-                var cache = JsonConvert.DeserializeObject<Cache>(File.ReadAllText(path));
-                if (cache?.Source == source && cache.Text?.Count == original.Count &&
-                    original.Keys.All(cache.Text.ContainsKey) && cache.Checksum == Digest(cache.Text))
-                {
-                    log("Loaded translation cache.");
-                    return cache.Text;
-                }
-            }
-        }
-        catch (Exception e) { log("Ignoring unreadable cache: " + e.Message); }
-
-        var st = new Rules("ST");
-        var tw = new Rules("TWVariants");
-        var post = new Rules("post-overrides");
-        var lines = new Rules("lines");
         var result = new Dictionary<string, string>(original.Count);
         foreach (var pair in original)
-            result.Add(pair.Key, lines.Find(pair.Key, out string manual)
-                ? manual : post.Apply(tw.Apply(st.Apply(pair.Value))));
-
-        try
-        {
-            Directory.CreateDirectory(Path.GetDirectoryName(path));
-            var entry = new Cache { Source = source, Text = result, Checksum = Digest(result) };
-            File.WriteAllText(path, JsonConvert.SerializeObject(entry));
-            log("Built translation cache.");
-        }
-        catch (Exception e) { log("Cannot save cache: " + e.Message); }
+            result.Add(pair.Key, Lines.Find(pair.Key, out string manual)
+                ? manual : ConvertText(pair.Value));
         return result;
     }
 }

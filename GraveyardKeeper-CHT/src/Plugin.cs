@@ -1,25 +1,38 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using BepInEx;
+using BepInEx.Bootstrap;
 using HarmonyLib;
 using UnityEngine;
 
 namespace GraveyardKeeperCHT;
 
-[BepInPlugin("tw.gyk.traditionalchinese", "Graveyard Keeper Traditional Chinese", "1.3.0")]
+[BepInPlugin("tw.gyk.traditionalchinese", "Graveyard Keeper Traditional Chinese", "1.4.0")]
 [HarmonyPatch(typeof(GJL), nameof(GJL.LoadLanguageResource))]
 public sealed class Plugin : BaseUnityPlugin
 {
     const string FontPath = "ngui_fonts/ch_jp_12";
     static Plugin instance;
     static UIFont original, expanded;
+    Harmony harmony;
 
     void Awake()
     {
         instance = this;
-        Harmony.CreateAndPatchAll(typeof(Plugin), Info.Metadata.GUID);
+        harmony = Harmony.CreateAndPatchAll(typeof(Plugin), Info.Metadata.GUID);
+        InstallLanguages();
+    }
+
+    // Plugins ordered after this one have completed Awake by the time Start runs.
+    void Start() => InstallLanguages();
+
+    void InstallLanguages()
+    {
+        var plugins = Chainloader.PluginInfos.Values.Where(p => p.Instance != null)
+            .Select(p => p.Instance.GetType().Assembly);
+        int added = ModLanguages.Install(harmony, plugins, s => Logger.LogWarning(s));
+        if (added != 0) Logger.LogInfo($"Attached {added} mod language loaders.");
     }
 
     [HarmonyPostfix, HarmonyPriority(Priority.First)]
@@ -32,17 +45,18 @@ public sealed class Plugin : BaseUnityPlugin
                 ____loaded_fonts[FontPath] = original;
             if (___cur_lng == null || ___cur_lng.id != "zh_cn") return;
 
-            string directory = Path.GetDirectoryName(instance.Info.Location);
-            string path = Path.Combine(directory, "_cache", "_translate.json");
             var source = ___cur_lng.dict;
-            var text = Translation.Load(source, path, Application.version, s => instance.Logger.LogInfo(s));
+            var text = Translation.Load(source);
             if (original == null)
                 original = ____loaded_fonts.TryGetValue(FontPath, out var existing) ? existing : Resources.Load<UIFont>(FontPath);
             if (original == null) throw new InvalidOperationException("Missing " + FontPath);
             if (expanded == null)
             {
-                var chars = text.Values.SelectMany(s => s).Where(c => !char.IsControl(c)).Distinct().ToArray();
-                expanded = FontAtlas.Build(original, chars, s => instance.Logger.LogInfo(s));
+                var chars = new HashSet<char>(text.Values.SelectMany(s => s).Where(FontAtlas.IsChinese));
+                int before = chars.Count;
+                int files = ModLanguages.AddGlyphs(Paths.PluginPath, chars, s => instance.Logger.LogWarning(s));
+                instance.Logger.LogInfo($"Mod zh_cn: {files} files, {chars.Count - before} additional glyphs.");
+                expanded = FontAtlas.Build(original, chars.ToArray(), s => instance.Logger.LogInfo(s));
                 instance.Logger.LogInfo($"Retained {expanded.symbols.Count} NGUI symbols.");
             }
             ____loaded_fonts[FontPath] = expanded;

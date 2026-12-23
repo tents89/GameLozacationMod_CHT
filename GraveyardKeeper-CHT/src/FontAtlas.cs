@@ -16,7 +16,7 @@ internal static class FontAtlas
     {
         var font = new BitmapGlyphs();
         var rendered = text.Where(font.Contains).OrderBy(c => c).ToArray();
-        log($"Embedded Nightgazer 12 bitmap: {rendered.Length}/{text.Count(IsChinese)} glyphs.");
+        log($"Embedded {Family} 12 bitmap: {rendered.Length}/{text.Count(IsChinese)} glyphs.");
         if (rendered.Length == 0) return source;
         var texture = source.texture;
         int width = texture.width, height = texture.height;

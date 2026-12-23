@@ -1,6 +1,6 @@
 # Graveyard Keeper 守墓人繁體中文模組
 
-將遊戲內的簡體中文轉成繁體中文（使用 OpenCC S2TW 與內嵌自訂詞彙）。
+將遊戲內的簡體中文轉成繁體中文並修正文本（使用 OpenCC S2TW 與內嵌自訂詞彙）。
 
 <img src="image/1.png" style="display: block; margin: 0 auto;">
 
@@ -13,8 +13,7 @@
 
 ## 功能
 
-- **快取**：首次啟動時自動轉換並快取至模組 DLL 旁的 `_cache/_translate.json`，避免重複轉換影響效能。
-- **無修改**：僅處理簡體中文文本，其餘核心功能不做任何修改。
+- **無核心修改**：僅處理簡體中文文本，其餘核心功能不做任何修改。
 - **自動版本偵測**：當遊戲版本變更時會自動重建快取，理論上適用於未來更新。
 
 ## 安裝方式
@@ -54,4 +53,5 @@ BepInEx/plugins/TraditionalChinese/
 此模組使用 AI 輔助建置。
 - [BepInEx](https://github.com/BepInEx/BepInEx) — 依賴
 - [OpenCC](https://github.com/byvoid/opencc) — Apache-2.0
-- [字體](https://github.com/scott0107000/Nightgazer-Bitmap) — GPL-3.0
+- [Nightgazer](https://github.com/scott0107000/Nightgazer-Bitmap)
+- [WenQuanYi](https://github.com/AmusementClub/WenQuanYi-Bitmap-Song-TTF)

@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <AssemblyName>GraveyardKeeper.TraditionalChinese</AssemblyName>
-    <Version>1.3.0</Version>
+    <Version>1.4.0</Version>
     <TargetFramework>net472</TargetFramework>
     <LangVersion>latest</LangVersion>
     <GameRoot Condition="'$(GameRoot)' == ''">$(MSBuildThisFileDirectory)..\..</GameRoot>
@@ -11,14 +11,20 @@
     <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
     <NoStdLib>true</NoStdLib>
     <DebugType>none</DebugType>
+    <BitmapFamily>Nightgazer</BitmapFamily>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'WenQuanYi'">
+    <BitmapFamily>WenQuanYi</BitmapFamily>
+    <DefineConstants>$(DefineConstants);WQY_BITMAP</DefineConstants>
+    <Optimize>true</Optimize>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="$(Managed)\netstandard.dll" Private="false" />
     <Reference Include="$(Managed)\mscorlib.dll;$(Managed)\System.dll;$(Managed)\System.Core.dll;$(Managed)\Newtonsoft.Json.dll;$(Managed)\UnityEngine.dll;$(Managed)\UnityEngine.CoreModule.dll;$(Managed)\UnityEngine.TextRenderingModule.dll;$(Managed)\Assembly-CSharp-firstpass.dll;$(GameRoot)\BepInEx\core\BepInEx.dll;$(GameRoot)\BepInEx\core\0Harmony.dll">
       <Private>false</Private>
     </Reference>
-    <EmbeddedResource Include="..\assets\Nightgazer12.bin" LogicalName="TraditionalChinese.Font.Nightgazer12.bin" />
-    <EmbeddedResource Include="..\LICENSE.Nightgazer.txt" LogicalName="TraditionalChinese.LICENSE.Nightgazer.txt" />
+    <EmbeddedResource Include="..\assets\$(BitmapFamily)12.bin" LogicalName="TraditionalChinese.Font.$(BitmapFamily)12.bin" />
+    <EmbeddedResource Include="..\LICENSE.$(BitmapFamily).txt" LogicalName="TraditionalChinese.LICENSE.$(BitmapFamily).txt" />
     <EmbeddedResource Include="..\THIRD_PARTY_NOTICES.md" LogicalName="TraditionalChinese.THIRD_PARTY_NOTICES.md" />
   </ItemGroup>
   <ItemGroup Condition="'$(Smoke)' == 'true'">
