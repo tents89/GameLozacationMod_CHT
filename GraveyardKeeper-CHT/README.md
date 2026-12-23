@@ -2,7 +2,7 @@
 
 將遊戲內的簡體中文轉成繁體中文並修正文本（使用 OpenCC S2TW 與內嵌自訂詞彙）。
 
-<img src="image/1.png" style="display: block; margin: 0 auto;">
+<img src="image/1.1.png" style="display: block; margin: 0 auto;">
 
 ## 測試環境
 
